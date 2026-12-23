@@ -43,21 +43,24 @@ const sp=null;
 /* open */
 let opened=false;
 function reveal(){if(opened)return;opened=true;gate.classList.add("done");document.body.dataset.stage="open";inv.removeAttribute("inert");controls.hidden=false;pages[0].classList.add("revealed");setTimeout(()=>{gate.hidden=true},1000)}
+/* iOS Safari: keep the film ready, muted and inline so the tap can start it */
+if(film){film.muted=true;film.defaultMuted=true;film.playsInline=true;film.setAttribute("playsinline","");film.setAttribute("webkit-playsinline","");try{film.load()}catch(e){}}
+let started=false;
+function fallbackOpen(){ /* if the video cannot play (Low Power Mode etc.) run a soft CSS door-open instead of skipping */
+  if(opened||gate.classList.contains("fallback"))return;
+  gate.classList.add("fallback");setTimeout(reveal,1400)}
 openBtn.addEventListener("click",()=>{
+  if(started)return;started=true;
   gate.classList.add("opening");
-  const wait=0;
-  if(reduce||!film){setTimeout(reveal,wait);return}
-  const fin=()=>reveal();
-  try{const u=film.play();if(u&&u.then)u.then(()=>film.pause()).catch(()=>{});}catch(e){}
-  setTimeout(()=>{
-  gate.classList.add("playing");
-  film.currentTime=0;
-  const p=film.play();
-  film.addEventListener("ended",fin,{once:true});
-  film.addEventListener("timeupdate",()=>{if(film.duration&&film.currentTime>film.duration-.35)fin()});
-  setTimeout(fin,5500);
-  if(p&&p.catch)p.catch(fin);
-  },wait);
+  if(reduce||!film){setTimeout(reveal,150);return}
+  let isPlaying=false;
+  film.addEventListener("playing",()=>{isPlaying=true;gate.classList.add("playing");setTimeout(reveal,Math.max(600,((film.duration||4)-film.currentTime)*1000-250))},{once:true});
+  film.addEventListener("ended",reveal,{once:true});
+  try{film.currentTime=0}catch(e){}
+  const p=film.play();                       /* called directly inside the tap */
+  if(p&&p.catch)p.catch(fallbackOpen);
+  setTimeout(()=>{if(!isPlaying)fallbackOpen()},1800);   /* never started */
+  setTimeout(reveal,9000);                   /* absolute safety net */
 });
 /* next */
 next.addEventListener("click",()=>{const t=pages[Math.min(cur+1,pages.length-1)];inv.scrollTo({top:t.offsetTop,behavior:reduce?"auto":"smooth"})});
