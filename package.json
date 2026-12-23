@@ -1,0 +1,29 @@
+{
+  "name": "qns-wedding-invitation",
+  "version": "1.0.0",
+  "description": "Wedding invitation website for Abdul Qadeer Siddiqui & Dr. Sayed Samaher",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "preview": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "wedding",
+    "invitation"
+  ],
+  "author": "side-hustle-altu",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "analytics": {
+    "vercel": {
+      "enabled": true,
+      "type": "web-analytics",
+      "implementation": "plain-html",
+      "scriptUrl": "https://cdn.vercel-insights.com/v1/script.js"
+    }
+  }
+}
