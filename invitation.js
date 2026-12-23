@@ -69,7 +69,7 @@ const pad=n=>String(n).padStart(2,"0");
 function tick(){let d=Math.max(0,WEDDING-Date.now());const s=Math.floor(d/1000);$("#days").textContent=pad(Math.floor(s/86400));$("#hours").textContent=pad(Math.floor(s%86400/3600));$("#minutes").textContent=pad(Math.floor(s%3600/60));$("#seconds").textContent=pad(s%60)}
 tick();setInterval(tick,1000);
 /* Patel Cards & Papers contact details: fill these in (10-digit phones, instagram handle without @) */
-const PATEL={phone:"",whatsapp:"",instagram:"",address:""};
+const PATEL={phone:"8087777086",whatsapp:"8087777086",instagram:"patel_cards7",address:"Central Naka Rd, beside Aalishan Handloom, Bari Colony, Kiradpura, Chhatrapati Sambhajinagar, Maharashtra 431001"};
 const go=(u)=>window.open(u,"_blank","noopener");
 $$("[data-contact]").forEach(b=>b.addEventListener("click",()=>{
   const k=b.dataset.contact,num=v=>v.replace(/\D/g,"").slice(-10);
