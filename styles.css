@@ -142,3 +142,9 @@ body[data-stage=closed] #invitation{visibility:hidden}body[data-stage=finished] 
 .quals{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--label);margin-top:-6px}
 .couple-content .parents{font-size:16px;line-height:1.5}
 .signature{font-size:34px!important;line-height:1.2}.host{font-size:30px}
+
+/* fallback door-open when the film can't play */
+.gate.fallback .gate-poster{animation:gateFall 1.4s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes gateFall{0%{transform:scale(1);filter:brightness(1)}100%{transform:scale(1.14);filter:brightness(1.12)}}
+.gate .opening-film{transition:opacity .35s ease}
+
