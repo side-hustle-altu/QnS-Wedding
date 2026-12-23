@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Invitation//Qadeer and Samaher//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nikah-20270112@invitation
+DTSTAMP:20261223T080000Z
+DTSTART:20270112T111500Z
+DTEND:20270112T124500Z
+SUMMARY:Nikah - Abdul Qadeer Siddiqui & Dr. Sayed Samaher
+LOCATION:Amaan Masjid\, Motiwala Nagar\, Aurangabad
+DESCRIPTION:Nikah after Namaz-e-Asar (3rd Shaban 1448 Hijri). Mrs. & Mr.
+  Abdul Saleem Siddiqui solicit your presence.
+END:VEVENT
+BEGIN:VEVENT
+UID:walima-20270113@invitation
+DTSTAMP:20261223T080000Z
+DTSTART:20270113T130000Z
+DTEND:20270113T150000Z
+SUMMARY:Walima - Abdul Qadeer Siddiqui & Dr. Sayed Samaher
+LOCATION:Pakeeza Function Hall\, Rose Park\, Behind Ikon Hospital\,
+  Rasheedpura\, Aurangabad
+DESCRIPTION:Walima after Namaz-e-Maghrib. With best compliments from all
+  relatives & friends.
+END:VEVENT
+END:VCALENDAR
